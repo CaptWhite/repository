@@ -1,0 +1,27 @@
+services:
+  repository:
+    image: captwhite/repository:latest
+    container_name: repository
+    restart: always
+    env_file:
+      - ./.env
+
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.repository-http.entrypoints=web"
+      - "traefik.http.routers.repository-http.rule=Host(`captwhite.com`)"
+      - "traefik.http.routers.repository-http.middlewares=redirect-to-https@docker"
+      - "traefik.http.middlewares.redirect-to-https.redirectscheme.scheme=https"
+      #
+      - "traefik.http.routers.repository.entrypoints=websecure"
+      - "traefik.http.routers.repository.rule=Host(`captwhite.com`)"
+      - "traefik.http.routers.repository.tls=true"
+      - "traefik.http.routers.repository.tls.certresolver=myresolver"
+      - "traefik.http.services.repository.loadbalancer.server.port=80"
+    networks:
+      - webnet-astro
+
+networks:
+  webnet-astro:
+    external: true
+

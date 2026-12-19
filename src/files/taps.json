@@ -1,0 +1,45 @@
+{
+  "generatedAt": "2026-12-14T18:54:46.790Z",
+  "totalEntries": 34,
+  "totalFiles": 32,
+  "totalFolders": 2,
+  "entries": [
+    {
+      "id": 1,
+      "resourceName": "Mis Libros/Libros",
+      "displayName": "Libros I",
+      "type": "local",
+      "path": "files/Mis Libros.json",
+      "navigation": "/books1",
+      "lastModifiedDateTime": "2026-12-14T18:48:00Z"
+    },
+    {
+      "id": 2,
+      "resourceName": "Mis Libros/Revistas",
+      "displayName": "Revistas",
+      "type": "local",
+      "path": "files/Mis Libros.json",
+      "navigation": "/magazines",
+      "lastModifiedDateTime": "2026-12-14T18:48:00Z"
+    },
+    {
+      "id": 3,
+      "resourceName": "Asuntos de interes",
+      "displayName": "Asuntos",
+      "path": "files/Asuntos de interes.json",
+      "type": "local",
+      "navigation": "/subjects",
+      "lastModifiedDateTime": "2026-12-14T18:48:00Z"
+    },
+    {
+      "id": 4,
+      "resourceName": "Libros/Biblioteca/Biblioteca de ciencias",
+      "displayName": "Ciencias",
+      "type": "shared",
+      "url": "https://1drv.ms/f/c/1df138994d75f772/IgBy93VNmTjxIIAdZwAAAAAAAQPBV9WEhd8_9j9av63Ae6I?e=MAiLPg",    
+      "path": "files/Asuntos de interes.json", 
+      "navigation": "/sciences",
+      "lastModifiedDateTime": "2026-12-14T18:48:00Z"
+    }
+  ]
+}
