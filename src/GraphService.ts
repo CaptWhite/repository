@@ -37,6 +37,7 @@ export type LibraryEntry = {
   id: string;
   name: string;
   path: string;
+  drivePath?: string;
   type: 'folder' | 'pdf';
   size?: number;
   webUrl?: string;
@@ -53,8 +54,19 @@ type BibliotecaFileEntry = {
 };
 
 type BibliotecaFile = {
+  source?: {
+    path?: string;
+  };
   entries: BibliotecaFileEntry[];
 };
+
+function encodeDrivePath(drivePath: string): string {
+  return drivePath
+    .split('/')
+    .filter(Boolean)
+    .map(segment => encodeURIComponent(segment))
+    .join('/');
+}
 
 const localResourceFiles = import.meta.glob('./files/*.json', {
   eager: true,
@@ -81,6 +93,9 @@ export async function getLibraryContents(library: BibliotecaFile): Promise<Libra
       id: entry.id,
       name: entry.name,
       path: entry.path,
+      drivePath: library.source?.path
+        ? `${library.source.path}/${entry.path}`
+        : undefined,
       type: entry.type === 'folder' ? 'folder' : 'pdf',
       size: entry.size,
       webUrl: entry.webUrl
@@ -89,12 +104,17 @@ export async function getLibraryContents(library: BibliotecaFile): Promise<Libra
 
 export async function downloadPdf(
   authProvider: AuthCodeMSALBrowserAuthenticationProvider,
-  itemId: string
+  itemId: string,
+  drivePath?: string
 ): Promise<Blob> {
   ensureClient(authProvider);
 
+  const itemPath = drivePath
+    ? '/me/drive/root:/' + encodeDrivePath(drivePath) + ':/content'
+    : '/me/drive/items/' + encodeURIComponent(itemId) + '/content';
+
   return await graphClient!
-    .api('/me/drive/items/' + encodeURIComponent(itemId) + '/content')
+    .api(itemPath)
     .responseType(ResponseType.BLOB)
     .get();
 }

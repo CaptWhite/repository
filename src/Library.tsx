@@ -136,7 +136,7 @@ export default function Library({ tab }: LibraryProps): JSX.Element {
     setOpeningPdfId(entry.id);
 
     try {
-      const pdfBlob = await downloadPdf(app.authProvider!, entry.id);
+      const pdfBlob = await downloadPdf(app.authProvider!, entry.id, entry.drivePath);
       const pdfUrl = URL.createObjectURL(pdfBlob);
       const title = escapeHtml(entry.name);
       const resourceTitle = escapeHtml(tab.displayName);
