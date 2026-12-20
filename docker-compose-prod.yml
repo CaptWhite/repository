@@ -7,12 +7,12 @@ services:
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.repository-http.entrypoints=web"
-      - "traefik.http.routers.repository-http.rule=Host(`captwhite.com`)"
+      - "traefik.http.routers.repository-http.rule=Host(`repository.captwhite.com`)"
       - "traefik.http.routers.repository-http.middlewares=redirect-to-https@docker"
       - "traefik.http.middlewares.redirect-to-https.redirectscheme.scheme=https"
       #
       - "traefik.http.routers.repository.entrypoints=websecure"
-      - "traefik.http.routers.repository.rule=Host(`captwhite.com`)"
+      - "traefik.http.routers.repository.rule=Host(`repository.captwhite.com`)"
       - "traefik.http.routers.repository.tls=true"
       - "traefik.http.routers.repository.tls.certresolver=myresolver"
       - "traefik.http.services.repository.loadbalancer.server.port=80"
