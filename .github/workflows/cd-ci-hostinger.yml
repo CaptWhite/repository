@@ -41,6 +41,10 @@ jobs:
           tags: |
             ${{ env.IMAGE_NAME }}:latest
             ${{ env.IMAGE_NAME }}:${{ github.sha }}
+          # Vite necesita estas variables durante la compilación de la imagen.
+          build-args: |
+            VITE_MS_CLIENT_ID=${{ secrets.VITE_MS_CLIENT_ID }}
+            VITE_REDIRECT_URI=https://repository.captwhite.com/auth/redirect
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
@@ -69,10 +73,6 @@ jobs:
           script: |
             echo "Conexión SSH establecida, iniciando despliegue."
             cd /home/${{ secrets.SSH_USER }}/workspaces/repository
-
-            echo "Creando fichero .env en el servidor..."
-            echo "MS_CLIENT_ID=${{ secrets.VITE_MS_CLIENT_ID }}" > .env
-            # Añade una línea `echo` por cada variable de entorno que necesites
 
             echo "Actualizando y reiniciando contenedores..."
             docker compose --file docker-compose-prod.yml pull

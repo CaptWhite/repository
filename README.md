@@ -65,3 +65,14 @@ docker compose down
 ```
 
 Nginx está configurado para devolver `index.html` cuando se accede directamente a una ruta de React, como `/library`, `/subjects` o `/sciences`.
+
+## Despliegue mediante GitHub Actions
+
+El workflow `.github/workflows/cd-ci-hostinger.yml` pasa las variables de Vite durante la construcción de la imagen:
+
+```yaml
+VITE_MS_CLIENT_ID=${{ secrets.VITE_MS_CLIENT_ID }}
+VITE_REDIRECT_URI=https://repository.captwhite.com/auth/redirect
+```
+
+`VITE_MS_CLIENT_ID` debe existir como secreto del repositorio de GitHub. Estas variables deben estar disponibles durante `docker/build-push-action`; añadirlas únicamente al contenedor después de construir la imagen no modifica el JavaScript ya generado por Vite.

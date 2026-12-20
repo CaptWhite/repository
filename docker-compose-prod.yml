@@ -3,8 +3,6 @@ services:
     image: captwhite/repository:latest
     container_name: repository
     restart: always
-    env_file:
-      - ./.env
 
     labels:
       - "traefik.enable=true"
