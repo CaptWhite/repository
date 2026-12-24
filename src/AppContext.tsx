@@ -6,7 +6,8 @@ import React, {
   createContext,
   useState,
   MouseEventHandler,
-  useEffect
+  useEffect,
+  useRef
 } from 'react';
 import { AuthCodeMSALBrowserAuthenticationProvider } from '@microsoft/microsoft-graph-client/authProviders/authCodeMsalBrowser';
 import { InteractionType, PublicClientApplication } from '@azure/msal-browser';
@@ -71,6 +72,7 @@ function useProvideAppContext() {
   const msal = useMsal();
   const [user, setUser] = useState<AppUser | undefined>(undefined);
   const [error, setError] = useState<AppError | undefined>(undefined);
+  const checkedAccountRef = useRef<string>();
 
   const displayError = (message: string, debug?: string) => {
     setError({ message, debug });
@@ -90,6 +92,15 @@ function useProvideAppContext() {
       interactionType: InteractionType.Popup
     }
   );
+
+  const userAuthProvider = new AuthCodeMSALBrowserAuthenticationProvider(
+    msal.instance as PublicClientApplication,
+    {
+      account: msal.instance.getActiveAccount()!,
+      scopes: config.userScopes,
+      interactionType: InteractionType.Popup
+    }
+  );
   // </AuthProviderSnippet>
 
   // <UseEffectSnippet>
@@ -99,15 +110,16 @@ function useProvideAppContext() {
         try {
           // Check if user is already signed in
           const account = msal.instance.getActiveAccount();
-          if (account) {
+          if (account && checkedAccountRef.current !== account.homeAccountId) {
+            checkedAccountRef.current = account.homeAccountId;
             // Get the user from Microsoft Graph
-            const user = await getUser(authProvider);
+            const signedInUser = await getUser(userAuthProvider);
 
             setUser({
-              displayName: user.displayName || '',
-              email: user.mail || user.userPrincipalName || '',
-              timeFormat: user.mailboxSettings?.timeFormat || 'h:mm a',
-              timeZone: user.mailboxSettings?.timeZone || 'UTC'
+              displayName: signedInUser.displayName || '',
+              email: signedInUser.mail || signedInUser.userPrincipalName || '',
+              timeFormat: signedInUser.mailboxSettings?.timeFormat || 'h:mm a',
+              timeZone: signedInUser.mailboxSettings?.timeZone || 'UTC'
             });
           }
         } catch (err: any) {
@@ -116,25 +128,42 @@ function useProvideAppContext() {
       }
     };
     checkUser();
-  });
+  }, [user, msal.instance]);
   // </UseEffectSnippet>
 
   // <SignInSnippet>
   const signIn = async () => {
-    await msal.instance.loginPopup({
-      scopes: config.scopes,
-      prompt: 'select_account'
-    });
+    try {
+      const loginResult = await msal.instance.loginPopup({
+        scopes: config.scopes,
+        prompt: 'consent'
+      });
 
-    // Get the user from Microsoft Graph
-    const user = await getUser(authProvider);
+      if (loginResult.account) {
+        msal.instance.setActiveAccount(loginResult.account);
+      }
 
-    setUser({
-      displayName: user.displayName || '',
-      email: user.mail || user.userPrincipalName || '',
-      timeFormat: user.mailboxSettings?.timeFormat || '',
-      timeZone: user.mailboxSettings?.timeZone || 'UTC'
-    });
+      // Use the account returned by the interactive login to acquire the user.
+      const loginAuthProvider = new AuthCodeMSALBrowserAuthenticationProvider(
+        msal.instance as PublicClientApplication,
+        {
+          account: loginResult.account!,
+          scopes: config.userScopes,
+          interactionType: InteractionType.Popup
+        }
+      );
+      const signedInUser = await getUser(loginAuthProvider);
+
+      setUser({
+        displayName: signedInUser.displayName || '',
+        email: signedInUser.mail || signedInUser.userPrincipalName || '',
+        timeFormat: signedInUser.mailboxSettings?.timeFormat || '',
+        timeZone: signedInUser.mailboxSettings?.timeZone || 'UTC'
+      });
+      checkedAccountRef.current = loginResult.account?.homeAccountId;
+    } catch (err: any) {
+      displayError(err?.message || 'No se pudo completar el inicio de sesión.');
+    }
   };
   // </SignInSnippet>
 
@@ -142,6 +171,7 @@ function useProvideAppContext() {
   const signOut = async () => {
     await msal.instance.logoutPopup();
     setUser(undefined);
+    checkedAccountRef.current = undefined;
   };
   // </SignOutSnippet>
 

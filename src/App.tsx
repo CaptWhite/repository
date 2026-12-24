@@ -27,7 +27,12 @@ export default function App({ pca }: AppProps): JSX.Element {
   return (
     <MsalProvider instance={pca}>
       <ProvideAppContext>
-        <Router>
+        <Router
+          future={{
+            v7_startTransition: true,
+            v7_relativeSplatPath: true
+          }}
+>
           <NavBar />
           <Container>
             <ErrorMessage />

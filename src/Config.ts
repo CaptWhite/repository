@@ -15,10 +15,13 @@ const config = {
   // La aplicación está configurada para cuentas Microsoft personales.
   authority: 'https://login.microsoftonline.com/consumers',
   redirectUri,
+  userScopes: [
+    'user.read',
+    'mailboxsettings.read'
+  ],
   scopes: [
     'user.read',
     'mailboxsettings.read',
-    'calendars.readwrite',
     'Files.Read'
   ]
 };

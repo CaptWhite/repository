@@ -4,42 +4,155 @@
   "totalFiles": 32,
   "totalFolders": 2,
   "entries": [
-    {
+   {
       "id": 1,
-      "resourceName": "Mis Libros/Libros",
-      "displayName": "Libros I",
+      "resourceName": "/",
+      "displayName": "Todo",
       "type": "local",
-      "path": "files/Mis Libros.json",
-      "navigation": "/books1",
+      "path": "files/onedrive-files.json",
+      "navigation": "/all",
       "lastModifiedDateTime": "2026-12-14T18:48:00Z"
     },
     {
-      "id": 2,
-      "resourceName": "Mis Libros/Revistas",
-      "displayName": "Revistas",
-      "type": "local",
-      "path": "files/Mis Libros.json",
-      "navigation": "/magazines",
-      "lastModifiedDateTime": "2026-12-14T18:48:00Z"
-    },
-    {
-      "id": 3,
-      "resourceName": "Asuntos de interes",
-      "displayName": "Asuntos",
-      "path": "files/Asuntos de interes.json",
-      "type": "local",
-      "navigation": "/subjects",
-      "lastModifiedDateTime": "2026-12-14T18:48:00Z"
-    },
-    {
-      "id": 4,
-      "resourceName": "Libros/Biblioteca/Biblioteca de ciencias",
-      "displayName": "Ciencias",
+      "id": 20,
+      "resourceName": "/Biblioteca",
+      "displayName": "Biblioteca",
       "type": "shared",
-      "url": "https://1drv.ms/f/c/1df138994d75f772/IgBy93VNmTjxIIAdZwAAAAAAAQPBV9WEhd8_9j9av63Ae6I?e=MAiLPg",    
-      "path": "files/Asuntos de interes.json", 
-      "navigation": "/sciences",
+      "url": "https://1drv.ms/f/c/1df138994d75f772/IgBy93VNmTjxIIAdZwAAAAAAAQPBV9WEhd8_9j9av63Ae6I?e=MAiLPg",
+      "path": "files/Libros.json",
+      "navigation": "/library",
+      "lastModifiedDateTime": "2026-12-14T18:48:00Z"
+    },
+    {
+      "id": 21,
+      "resourceName": "/Biblioteca de Ciencias/Álgebra",
+      "displayName": "Álgebra",
+      "type": "shared",
+      "url": "https://1drv.ms/f/c/1df138994d75f772/IgBy93VNmTjxIIAdZwAAAAAAAQPBV9WEhd8_9j9av63Ae6I?e=MAiLPg",
+      "path": "files/Libros.json",
+      "navigation": "/algebra",
+      "lastModifiedDateTime": "2026-12-14T18:48:00Z"
+    },
+   {
+      "id": 22,
+      "resourceName": "Biblioteca de Ciencias/Análisis matemático",
+      "displayName": "Análisis",
+      "type": "shared",
+      "url": "https://1drv.ms/f/c/1df138994d75f772/IgBy93VNmTjxIIAdZwAAAAAAAQPBV9WEhd8_9j9av63Ae6I?e=MAiLPg",
+      "path": "files/Libros.json",
+      "navigation": "/analisis",
+      "lastModifiedDateTime": "2026-12-14T18:48:00Z"
+    },
+   {
+      "id": 23,
+      "resourceName": "Biblioteca de Ciencias/Cálculo",
+      "displayName": "Cálculo",
+      "type": "shared",
+      "url": "https://1drv.ms/f/c/1df138994d75f772/IgBy93VNmTjxIIAdZwAAAAAAAQPBV9WEhd8_9j9av63Ae6I?e=MAiLPg",
+      "path": "files/Libros.json",
+      "navigation": "/calculus",
+      "lastModifiedDateTime": "2026-12-14T18:48:00Z"
+    },    
+   {
+      "id": 24,
+      "resourceName": "Biblioteca de Ciencias/Dummies",
+      "displayName": "Dummies",
+      "type": "shared",
+      "url": "https://1drv.ms/f/c/1df138994d75f772/IgBy93VNmTjxIIAdZwAAAAAAAQPBV9WEhd8_9j9av63Ae6I?e=MAiLPg",
+      "path": "files/Libros.json",
+      "navigation": "/dummies",
+      "lastModifiedDateTime": "2026-12-14T18:48:00Z"
+    },
+    {
+      "id": 25,
+      "resourceName": "Biblioteca de Ciencias/Grupos de Lie",
+      "displayName": "Grupos Lie",
+      "type": "shared",
+      "url": "https://1drv.ms/f/c/1df138994d75f772/IgBy93VNmTjxIIAdZwAAAAAAAQPBV9WEhd8_9j9av63Ae6I?e=MAiLPg",
+      "path": "files/Libros.json",
+      "navigation": "/lie_groups",
+      "lastModifiedDateTime": "2026-12-14T18:48:00Z"
+    },
+    {
+      "id": 26,
+      "resourceName": "Biblioteca de Ciencias/Editorial",
+      "displayName": "Editorial",
+      "type": "shared",
+      "url": "https://1drv.ms/f/c/1df138994d75f772/IgBy93VNmTjxIIAdZwAAAAAAAQPBV9WEhd8_9j9av63Ae6I?e=MAiLPg",
+      "path": "files/Libros.json",
+      "navigation": "/editorial",
+      "lastModifiedDateTime": "2026-12-14T18:48:00Z"
+    },
+    {
+      "id": 27,
+      "resourceName": "Biblioteca de Ciencias/Electromagnetismo",
+      "displayName": "Electromagnetismo",
+      "type": "shared",
+      "url": "https://1drv.ms/f/c/1df138994d75f772/IgBy93VNmTjxIIAdZwAAAAAAAQPBV9WEhd8_9j9av63Ae6I?e=MAiLPg",
+      "path": "files/Libros.json",
+      "navigation": "/electromagnetism",
+      "lastModifiedDateTime": "2026-12-14T18:48:00Z"
+    },
+    {
+      "id": 28,
+      "resourceName": "Biblioteca de Ciencias/Física",
+      "displayName": "Física",
+      "type": "shared",
+      "url": "https://1drv.ms/f/c/1df138994d75f772/IgBy93VNmTjxIIAdZwAAAAAAAQPBV9WEhd8_9j9av63Ae6I?e=MAiLPg",
+      "path": "files/Libros.json",
+      "navigation": "/physics",
+      "lastModifiedDateTime": "2026-12-14T18:48:00Z"
+    },
+    {
+      "id": 29,
+      "resourceName": "Biblioteca de Ciencias/Fundamentos",
+      "displayName": "Fundamentos",
+      "type": "shared",
+      "url": "https://1drv.ms/f/c/1df138994d75f772/IgBy93VNmTjxIIAdZwAAAAAAAQPBV9WEhd8_9j9av63Ae6I?e=MAiLPg",
+      "path": "files/Libros.json",
+      "navigation": "/fundamentals",
+      "lastModifiedDateTime": "2026-12-14T18:48:00Z"
+    },
+        {
+      "id": 30,
+      "resourceName": "Biblioteca de Ciencias/Matemática",
+      "displayName": "Matemática",
+      "type": "shared",
+      "url": "https://1drv.ms/f/c/1df138994d75f772/IgBy93VNmTjxIIAdZwAAAAAAAQPBV9WEhd8_9j9av63Ae6I?e=MAiLPg",
+      "path": "files/Libros.json",
+      "navigation": "/mathematics",
+      "lastModifiedDateTime": "2026-12-14T18:48:00Z"
+    },
+    {
+      "id": 31,
+      "resourceName": "Biblioteca de Ciencias/Mecanica de Fluidos",
+      "displayName": "Mecánica de Fluidos",
+      "type": "shared",
+      "url": "https://1drv.ms/f/c/1df138994d75f772/IgBy93VNmTjxIIAdZwAAAAAAAQPBV9WEhd8_9j9av63Ae6I?e=MAiLPg",
+      "path": "files/Libros.json",
+      "navigation": "/fluid_mechanics",
+      "lastModifiedDateTime": "2026-12-14T18:48:00Z"
+    },
+    {
+      "id": 31,
+      "resourceName": "Biblioteca de Ciencias/Relatividad",
+      "displayName": "Relatividad",
+      "type": "shared",
+      "url": "https://1drv.ms/f/c/1df138994d75f772/IgBy93VNmTjxIIAdZwAAAAAAAQPBV9WEhd8_9j9av63Ae6I?e=MAiLPg",
+      "path": "files/Libros.json",
+      "navigation": "/relativity",
+      "lastModifiedDateTime": "2026-12-14T18:48:00Z"
+    },
+    {
+      "id": 32,
+      "resourceName": "Biblioteca de Ciencias/Problemas",
+      "displayName": "Problemas",
+      "type": "shared",
+      "url": "https://1drv.ms/f/c/1df138994d75f772/IgBy93VNmTjxIIAdZwAAAAAAAQPBV9WEhd8_9j9av63Ae6I?e=MAiLPg",
+      "path": "files/Libros.json",
+      "navigation": "/problems",
       "lastModifiedDateTime": "2026-12-14T18:48:00Z"
     }
+
   ]
 }

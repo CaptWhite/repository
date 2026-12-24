@@ -85,7 +85,12 @@ export default function Library({ tab }: LibraryProps): JSX.Element {
 
       try {
         const resourceFile = getLocalResourceFile(tab.path, tab.resourceName);
-        const libraryEntries = await getLibraryContents(resourceFile);
+        const libraryEntries = await getLibraryContents(
+          resourceFile,
+          tab.resourceName,
+          tab.type,
+          tab.url
+        );
         if (active) {
           setEntries(libraryEntries);
         }
@@ -136,7 +141,12 @@ export default function Library({ tab }: LibraryProps): JSX.Element {
     setOpeningPdfId(entry.id);
 
     try {
-      const pdfBlob = await downloadPdf(app.authProvider!, entry.id, entry.drivePath);
+      const pdfBlob = await downloadPdf(
+        app.authProvider!,
+        entry.id,
+        entry.drivePath,
+        entry.sharedUrl
+      );
       const pdfUrl = URL.createObjectURL(pdfBlob);
       const title = escapeHtml(entry.name);
       const resourceTitle = escapeHtml(tab.displayName);
@@ -186,8 +196,36 @@ export default function Library({ tab }: LibraryProps): JSX.Element {
     }
   };
 
+  const downloadFile = async (event: MouseEvent<HTMLButtonElement>, entry: LibraryNode) => {
+    event.preventDefault();
+    setOpeningPdfId(entry.id);
+
+    try {
+      const fileBlob = await downloadPdf(
+        app.authProvider!,
+        entry.id,
+        entry.drivePath,
+        entry.sharedUrl
+      );
+      const fileUrl = URL.createObjectURL(fileBlob);
+      const link = document.createElement('a');
+      link.href = fileUrl;
+      link.download = entry.name;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(fileUrl), 1000);
+    } catch (err) {
+      const error = err as Error;
+      app.displayError!('No se pudo descargar el archivo: ' + error.message);
+    } finally {
+      setOpeningPdfId(undefined);
+    }
+  };
+
   const renderNode = (node: LibraryNode, level: number): JSX.Element[] => {
     const isFolder = node.type === 'folder';
+    const isPdf = node.mimeType === 'application/pdf' || node.name.toLowerCase().endsWith('.pdf');
     const isExpanded = expandedPaths.has(node.path);
     const rows: JSX.Element[] = [
       <tr key={node.id}>
@@ -206,14 +244,14 @@ export default function Library({ tab }: LibraryProps): JSX.Element {
               </span>
             </button>
           )}
-          {isFolder ? '📁 ' : '📄 '}
+          {isFolder ? '📁 ' : isPdf ? '📄 ' : '🎵 '}
           {!isFolder ? (
             <button
               type="button"
               className="btn btn-link btn-sm p-0 align-baseline text-start"
-              onClick={event => openPdf(event, node)}
+              onClick={event => isPdf ? openPdf(event, node) : downloadFile(event, node)}
               disabled={openingPdfId === node.id}
-              title="Abrir PDF"
+              title={isPdf ? 'Abrir PDF' : 'Descargar archivo'}
             >
               {openingPdfId === node.id ? 'Descargando...' : node.name}
             </button>
@@ -222,7 +260,7 @@ export default function Library({ tab }: LibraryProps): JSX.Element {
           )}
         </td>
         <td>{node.path}</td>
-        <td>{node.type === 'pdf' ? formatSize(node.size) : ''}</td>
+        <td>{!isFolder ? formatSize(node.size) : ''}</td>
       </tr>
     ];
 
@@ -242,7 +280,7 @@ export default function Library({ tab }: LibraryProps): JSX.Element {
       <div className="mb-3">
         <h1>{tab.displayName}</h1>
         <p className="text-muted mb-0">
-          Carpetas y archivos PDF de <code>{tab.resourceName}</code>. Al abrir un PDF se descarga desde OneDrive.
+          Carpetas y archivos de <code>{tab.resourceName}</code>. Los ficheros se descargan desde OneDrive.
         </p>
       </div>
 
@@ -255,7 +293,7 @@ export default function Library({ tab }: LibraryProps): JSX.Element {
 
       {!loading && entries && entries.length === 0 && (
         <Alert variant="info">
-          No se han encontrado carpetas ni archivos PDF en <code>{tab.resourceName}</code>.
+          No se han encontrado carpetas ni archivos en <code>{tab.resourceName}</code>.
         </Alert>
       )}
 
