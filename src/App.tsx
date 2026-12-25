@@ -34,7 +34,7 @@ export default function App({ pca }: AppProps): JSX.Element {
           }}
 >
           <NavBar />
-          <Container>
+          <Container as="main" className="app-main">
             <ErrorMessage />
             <Routes>
               <Route path="/"

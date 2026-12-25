@@ -277,11 +277,17 @@ export default function Library({ tab }: LibraryProps): JSX.Element {
 
   return (
     <AuthenticatedTemplate>
-      <div className="mb-3">
-        <h1>{tab.displayName}</h1>
-        <p className="text-muted mb-0">
+      <div className="resource-header">
+        <div>
+          <div className="resource-eyebrow">RECURSO DE ONEDRIVE</div>
+          <h1>{tab.displayName}</h1>
+          <p className="text-muted mb-0">
           Carpetas y archivos de <code>{tab.resourceName}</code>. Los ficheros se descargan desde OneDrive.
-        </p>
+          </p>
+        </div>
+        {entries && entries.length > 0 && (
+          <div className="resource-count">{entries.length.toLocaleString('es-ES')} elementos</div>
+        )}
       </div>
 
       {loading && (
@@ -298,11 +304,12 @@ export default function Library({ tab }: LibraryProps): JSX.Element {
       )}
 
       {!loading && entries && entries.length > 0 && (
-        <Table striped hover responsive size="sm">
+        <div className="library-table-wrapper">
+        <Table striped hover responsive size="sm" className="library-table align-middle">
           <thead>
             <tr>
               <th>Nombre</th>
-              <th>Ruta</th>
+              <th className="library-path-column">Ruta</th>
               <th>Tamaño</th>
             </tr>
           </thead>
@@ -310,6 +317,7 @@ export default function Library({ tab }: LibraryProps): JSX.Element {
             {tree.flatMap(node => renderNode(node, 0))}
           </tbody>
         </Table>
+        </div>
       )}
     </AuthenticatedTemplate>
   );

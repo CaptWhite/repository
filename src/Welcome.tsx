@@ -13,20 +13,24 @@ export default function Welcome() {
   const app = useAppContext();
 
   return (
-    <div className="p-5 mb-4 bg-light rounded-3">
-      <Container fluid>
-        <h1>React Graph Tutorial</h1>
-        <p className="lead">
-          This sample app shows how to use the Microsoft Graph API to access a user's data from React
+    <div className="welcome-panel">
+      <Container fluid className="px-0">
+        <div className="welcome-eyebrow">MICROSOFT GRAPH · ONEDRIVE</div>
+        <h1>Tu repositorio personal</h1>
+        <p className="lead welcome-lead">
+          Consulta tus recursos, explora carpetas y abre tus documentos desde un único lugar.
         </p>
         <AuthenticatedTemplate>
-          <div>
-            <h4>Welcome {app.user?.displayName || ''}!</h4>
-            <p>Use the navigation bar at the top of the page to get started.</p>
+          <div className="welcome-user-card">
+            <div className="welcome-user-icon">{(app.user?.displayName || 'U').charAt(0).toUpperCase()}</div>
+            <div>
+              <h4>Hola, {app.user?.displayName || 'usuario'}</h4>
+              <p>Selecciona un recurso en la barra superior para comenzar.</p>
+            </div>
           </div>
         </AuthenticatedTemplate>
         <UnauthenticatedTemplate>
-          <Button color="primary" onClick={app.signIn!}>Click here to sign in</Button>
+          <Button className="welcome-action" onClick={app.signIn!}>Iniciar sesión</Button>
         </UnauthenticatedTemplate>
       </Container>
     </div>

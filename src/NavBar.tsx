@@ -2,7 +2,7 @@
 // Licensed under the MIT License.
 
 // <NavBarSnippet>
-import { NavLink as RouterNavLink } from 'react-router-dom';
+import { NavLink as RouterNavLink, useLocation } from 'react-router-dom';
 import {
   Container,
   Dropdown,
@@ -30,20 +30,43 @@ function UserAvatar(props: UserAvatarProps) {
 
 export default function NavBar() {
   const app = useAppContext();
+  const location = useLocation();
   const user = app.user || { displayName: '', email: '' };
+  const useResourceMenu = tabs.length > 6;
+  const activeTab = tabs.find(tab => location.pathname === tab.navigation);
 
   return (
-    <Navbar bg="dark" variant="dark" expand="md" fixed="top">
+    <Navbar className="app-navbar" variant="dark" expand="lg" fixed="top">
       <Container>
-        <Navbar.Brand href="/">React Graph Tutorial</Navbar.Brand>
-        <Navbar.Toggle />
-        <Navbar.Collapse>
-          <Nav className="me-auto" navbar>
+        <Navbar.Brand as={RouterNavLink} to="/" className="app-brand">
+          <span className="app-brand-mark">RG</span>
+          <span>Repository</span>
+        </Navbar.Brand>
+        <Navbar.Toggle aria-controls="main-navigation" />
+        <Navbar.Collapse id="main-navigation">
+          <Nav className="app-primary-nav me-auto" navbar>
             <NavItem>
               <RouterNavLink to="/" className="nav-link">Home</RouterNavLink>
             </NavItem>
             <AuthenticatedTemplate>
-              {tabs.map(tab => (
+              {useResourceMenu ? (
+                <NavDropdown
+                  title={activeTab?.displayName || 'Recursos'}
+                  id="resources-dropdown"
+                  className="app-resource-dropdown"
+                >
+                  {tabs.map(tab => (
+                    <NavDropdown.Item
+                      key={String(tab.id)}
+                      as={RouterNavLink}
+                      to={tab.navigation}
+                      active={location.pathname === tab.navigation}
+                    >
+                      {tab.displayName}
+                    </NavDropdown.Item>
+                  ))}
+                </NavDropdown>
+              ) : tabs.map(tab => (
                 <NavItem key={String(tab.id)}>
                   <RouterNavLink to={tab.navigation} className="nav-link">
                     {tab.displayName}
@@ -52,10 +75,10 @@ export default function NavBar() {
               ))}
             </AuthenticatedTemplate>
           </Nav>
-          <Nav className="ms-auto align-items-center" navbar>
+          <Nav className="app-secondary-nav ms-auto align-items-lg-center" navbar>
             <NavItem>
-              <Nav.Link href="https://developer.microsoft.com/graph/docs/concepts/overview" target="_blank">
-                Docs
+              <Nav.Link href="https://developer.microsoft.com/graph/docs/concepts/overview" target="_blank" rel="noreferrer">
+                Documentación ↗
               </Nav.Link>
             </NavItem>
             <AuthenticatedTemplate>
